@@ -69,4 +69,31 @@ class ReportedBugs: XCTestCase {
         let day = try Fixed(region: .posix, year: 2024, month: 4, day: 7)
         XCTAssertEqual(day.era, 1)
     }
+
+    func testNextDayOfWeekHandlesLastWeekday() throws {
+        // On the Gregorian calendar the weekdays are numbered 1 (Sunday) ... 7 (Saturday).
+        // Asking for the next day with the highest weekday number (7 = Saturday) used to
+        // hang forever: the input was reduced modulo the number of days in the week, turning
+        // 7 into 0, and no day ever reports a `dayOfWeek` of 0.
+
+        // A Wednesday
+        let wednesday = try Fixed(region: .posix, year: 2024, month: 2, day: 7)
+        XCTAssertEqual(wednesday.dayOfWeek, 4)
+
+        for target in 1 ... 7 {
+            let next = wednesday.next(dayOfWeek: target)
+            XCTAssertEqual(next.dayOfWeek, target, "next(dayOfWeek: \(target)) returned the wrong weekday")
+            XCTAssertTrue(next.isAfter(wednesday), "next(dayOfWeek: \(target)) did not move forward in time")
+        }
+
+        // Specifically the previously-hanging case: the next Saturday after Wed Feb 7 2024
+        // is Sat Feb 10 2024.
+        let nextSaturday = wednesday.next(dayOfWeek: 7)
+        XCTAssertTime(nextSaturday, era: 1, year: 2024, month: 2, day: 10)
+
+        // When already on the requested weekday, "next" should jump a full week ahead.
+        let saturday = try Fixed(region: .posix, year: 2024, month: 2, day: 10)
+        XCTAssertEqual(saturday.dayOfWeek, 7)
+        XCTAssertTime(saturday.next(dayOfWeek: 7), era: 1, year: 2024, month: 2, day: 17)
+    }
 }
