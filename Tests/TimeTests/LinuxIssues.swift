@@ -100,10 +100,10 @@ class LinuxIssues: XCTestCase {
             (Template<Hour>("KK aaaaa"),                                                        "06 a",                 "6 a",                  #file,  #line),
             
             (Template<Minute>.naturalDigits,                                                    "3",                    "3",                    #file,  #line),
-            (Template<Minute>.twoDigits,                                                        "03",                   "3",                    #file,  #line),
+            (Template<Minute>.twoDigits,                                                        "03",                   "03",                   #file,  #line),
             
             (Template<Second>.naturalDigits,                                                    "1",                    "1",                    #file,  #line),
-            (Template<Second>.twoDigits,                                                        "01",                   "1",                    #file,  #line),
+            (Template<Second>.twoDigits,                                                        "01",                   "01",                   #file,  #line),
             
             (Template<Nanosecond>.digits(1),                                                    "1",                    "1",                    #file,  #line),
             (Template<Nanosecond>.digits(2),                                                    "12",                   "12",                   #file,  #line),

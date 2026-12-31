@@ -53,6 +53,9 @@ private class DateFormatterCache {
             formatter.calendar = key.calendar
             formatter.timeZone = key.timeZone
             switch key.configuration {
+                case .template(let template) where template == "mm" || template == "ss":
+                    // Foundation drops the padding when localizing a minute or second on its own.
+                    formatter.dateFormat = template
                 case .template(let template):
                     formatter.dateFormat = DateFormatter.dateFormat(fromTemplate: template, options: 0, locale: key.locale)
                 case .raw(let format):

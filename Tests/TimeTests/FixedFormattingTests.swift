@@ -8,6 +8,7 @@ class FixedFormattingTests: XCTestCase {
         ("testYearFormatting", testYearFormatting),
         ("testMonthFormatting", testMonthFormatting),
         ("testDayFormatting", testDayFormatting),
+        ("testMinuteAndSecondFormatting", testMinuteAndSecondFormatting),
         ("testRawFormatting_Strict", testRawFormatting_Strict),
         ("testRawFormatting_Lenient", testRawFormatting_Lenient),
     ]
@@ -85,6 +86,16 @@ class FixedFormattingTests: XCTestCase {
         XCTAssertEqual(v.format(date: .full), "Monday, January 1, 2001")
     }
     
+    func testMinuteAndSecondFormatting() throws {
+        let value = try Fixed(region: .posix, year: 2024, month: 3, day: 3, hour: 10, minute: 6, second: 3)
+
+        XCTAssertEqual(value.fixedMinute.format(minute: .naturalDigits), "6")
+        XCTAssertEqual(value.fixedMinute.format(minute: .twoDigits), "06")
+        XCTAssertEqual(value.format(second: .naturalDigits), "3")
+        XCTAssertEqual(value.format(second: .twoDigits), "03")
+        XCTAssertEqual(value.format(minute: .twoDigits, second: .twoDigits), "06:03")
+    }
+
     func testRawFormatting_Strict() {
         let v = clock.currentMonth
         
